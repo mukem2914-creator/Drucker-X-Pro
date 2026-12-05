@@ -4,51 +4,101 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#090716">
-<title>USER.PANEL — PRO ADMIN</title>
+<title>DRUCKER X PRO — ADMIN</title>
 <style>
 :root{
   --bg:#090716;--panel:#15102b;--panel2:#0e0b1f;--line:#2d2252;
-  --cyan:#22d3ee;--pink:#ec4899;--purple:#a855f7;--green:#22f47a;
-  --text:#f5f7ff;--muted:#a49ec4;--red:#ff525d;--amber:#ffb52e;--blue:#38bdf8;
+  --cyan:#22d3ee;--pink:#ec4899;--pink2:#ff4fd8;--purple:#a855f7;--green:#22f47a;
+  --text:#f5f7ff;--muted:#b2a9d6;--red:#ff525d;--amber:#ffb52e;--blue:#38bdf8;
 }
 *{box-sizing:border-box}
 html{min-height:100%;background:var(--bg)}
 body{
   margin:0;min-height:100vh;padding:16px 12px 38px;color:var(--text);
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-  background:radial-gradient(ellipse at 12% 0%,rgba(236,72,153,.16),transparent 38%),
-             radial-gradient(ellipse at 92% 15%,rgba(34,211,238,.14),transparent 40%),
-             radial-gradient(ellipse at 50% 100%,rgba(168,85,247,.14),transparent 42%),var(--bg);
+  background:radial-gradient(circle at 50% 0%,rgba(236,72,153,.28),transparent 45%),
+             radial-gradient(ellipse at 12% 18%,rgba(255,79,216,.18),transparent 40%),
+             radial-gradient(ellipse at 92% 15%,rgba(34,211,238,.14),transparent 42%),
+             radial-gradient(ellipse at 50% 100%,rgba(168,85,247,.2),transparent 48%),var(--bg);
 }
 button,input,select,label{font:inherit}
 .container{width:100%;max-width:740px;margin:0 auto}
 
-/* First Login Lock Screen */
+/* Unique Pink Colourful First Login Screen */
 .login-wrap{
   min-height:calc(100vh - 54px);
   display:flex;align-items:center;justify-content:center;
+  padding:12px 4px;
 }
 .login-card{
+  position:relative;
   width:100%;max-width:420px;
-  background:linear-gradient(150deg,rgba(28,18,58,.95),rgba(13,10,28,.98));
-  border:1px solid rgba(34,211,238,.42);border-radius:22px;padding:24px 20px;
-  box-shadow:0 18px 42px rgba(0,0,0,.55),inset 0 1px rgba(255,255,255,.07);
+  background:linear-gradient(160deg,rgba(44,15,72,.96),rgba(19,9,38,.98));
+  border:2px solid #f472b6;
+  border-radius:26px;
+  padding:26px 22px 24px;
+  box-shadow:0 0 28px rgba(236,72,153,.35),
+              0 20px 48px rgba(0,0,0,.65),
+              inset 0 1px 0 rgba(255,255,255,.16);
 }
-.login-brand{display:flex;align-items:center;gap:12px;margin-bottom:16px}
-.login-title{font-size:20px;font-weight:900;font-style:italic;letter-spacing:1px;color:var(--cyan)}
-.login-sub{font-size:11px;color:var(--muted);letter-spacing:.7px;margin-top:3px;line-height:1.5}
+.login-chip{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:5px 12px;border-radius:999px;
+  font-size:10px;font-weight:900;letter-spacing:1.1px;text-transform:uppercase;
+  color:#ffd6f5;
+  background:linear-gradient(90deg,rgba(236,72,153,.35),rgba(168,85,247,.35));
+  border:1px solid rgba(244,114,182,.65);
+  margin-bottom:14px;
+}
+.login-brand{display:flex;align-items:center;gap:13px;margin-bottom:18px}
+.login-logo{
+  width:60px;height:60px;flex:0 0 60px;object-fit:cover;border-radius:18px;
+  border:2px solid #ff66d9;
+  background:linear-gradient(135deg,#3b0d5c,#170829);
+  box-shadow:0 0 22px rgba(255,79,216,.5);
+}
+.login-title{
+  font-size:22px;font-weight:900;font-style:italic;letter-spacing:1px;
+  background:linear-gradient(90deg,#ff8ce2,#f472b6,#67e8f9);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.login-sub{font-size:11px;color:#d6c8f5;letter-spacing:.7px;margin-top:4px;line-height:1.5}
+.login-field{
+  width:100%;min-width:0;
+  background:rgba(12,6,26,.88);
+  border:1.5px solid rgba(244,114,182,.55);
+  border-radius:14px;
+  padding:13px 15px;
+  color:#fff;font-size:13px;font-weight:700;outline:none;
+  box-shadow:inset 0 0 14px rgba(236,72,153,.14);
+}
+.login-field::placeholder{color:#b59cd4}
+.login-field:focus{
+  border-color:#ff66d9;
+  box-shadow:0 0 0 3px rgba(236,72,153,.28),0 0 18px rgba(236,72,153,.35);
+}
 .login-error{
-  display:none;margin-top:10px;padding:10px 12px;border-radius:11px;
-  background:rgba(255,82,93,.14);border:1px solid rgba(255,82,93,.55);
-  color:#ff9aa1;font-size:12px;font-weight:700;text-align:center;
+  display:none;margin-top:11px;padding:10px 12px;border-radius:12px;
+  background:rgba(255,82,93,.18);border:1px solid rgba(255,82,93,.65);
+  color:#ffb3b8;font-size:12px;font-weight:800;text-align:center;
 }
-.login-actions{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:12px}
-.btn-ghost{
-  min-height:46px;padding:0 12px;border-radius:12px;cursor:pointer;
-  border:1px solid #3c2d6b;background:#0b081a;color:#cfc9eb;
-  font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;
+.login-actions{display:grid;grid-template-columns:1fr auto;gap:9px;margin-top:14px}
+.btn-pink-glow{
+  min-height:48px;padding:0 16px;border-radius:14px;cursor:pointer;
+  border:1.5px solid #fbcfe8;
+  background:linear-gradient(90deg,#ec4899,#db2777,#a855f7);
+  color:#ffffff;font-size:11px;font-weight:900;letter-spacing:.9px;text-transform:uppercase;
+  box-shadow:0 0 22px rgba(236,72,153,.55),0 4px 0 rgba(45,8,65,.8);
+  transition:transform .12s ease,filter .12s ease;
 }
-.btn-ghost:hover{border-color:var(--cyan);color:#fff}
+.btn-pink-glow:active{transform:translateY(3px);filter:brightness(.94)}
+.btn-pink-ghost{
+  min-height:48px;padding:0 14px;border-radius:14px;cursor:pointer;
+  border:1.5px solid rgba(244,114,182,.6);
+  background:linear-gradient(180deg,rgba(236,72,153,.22),rgba(34,13,56,.9));
+  color:#ffd6f5;font-size:11px;font-weight:900;letter-spacing:.6px;text-transform:uppercase;
+}
+.btn-pink-ghost:hover{border-color:#ff8ce2;color:#ffffff}
 
 .panel-shell{display:none}
 .panel-shell.unlocked{display:block}
@@ -58,7 +108,7 @@ button,input,select,label{font:inherit}
   border:1px solid rgba(232,121,249,.32);border-radius:20px;padding:18px;
   margin:0 0 16px;box-shadow:0 14px 32px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.06);
 }
-.header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-color:rgba(34,211,238,.38)}
+.header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-color:rgba(244,114,182,.45)}
 .header-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .btn-lock{
   padding:6px 11px;border-radius:9px;cursor:pointer;font-size:10px;font-weight:900;
@@ -70,7 +120,7 @@ button,input,select,label{font:inherit}
   width:58px;height:58px;flex:0 0 58px;object-fit:cover;border-radius:16px;
   border:2px solid var(--cyan);background:#0b081a;box-shadow:0 0 18px rgba(34,211,238,.35)
 }
-.title{font-size:clamp(18px,4.5vw,23px);font-weight:900;font-style:italic;letter-spacing:1.2px;color:var(--cyan);overflow-wrap:anywhere}
+.title{font-size:clamp(18px,4.5vw,23px);font-weight:900;font-style:italic;letter-spacing:1.2px;color:#ff8ce2;overflow-wrap:anywhere}
 .sub{font-size:11px;line-height:1.5;color:var(--muted);letter-spacing:.9px;margin-top:4px}
 
 .menu-tabs{
@@ -188,13 +238,14 @@ button,input,select,label{font:inherit}
   .days{gap:6px}.days .btn{font-size:9px;padding:10px 4px}
   .btn{font-size:10px}.key-actions{gap:6px}
   .logo{width:49px;height:49px;flex-basis:49px}
+  .login-logo{width:50px;height:50px;flex-basis:50px}
   .timer{grid-template-columns:1fr}
 }
 .toast{
   position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);
   z-index:99;max-width:calc(100vw - 28px);padding:12px 18px;border-radius:999px;
-  background:linear-gradient(90deg,#22d3ee,#e879f9);color:#080614;font-size:12px;font-weight:900;text-align:center;
-  box-shadow:0 8px 24px rgba(232,121,249,.4);display:none
+  background:linear-gradient(90deg,#ec4899,#a855f7,#22d3ee);color:#ffffff;font-size:12px;font-weight:900;text-align:center;
+  box-shadow:0 8px 24px rgba(236,72,153,.45);display:none
 }
 </style>
 </head>
@@ -203,20 +254,21 @@ button,input,select,label{font:inherit}
 <!-- FIRST LOGIN SCREEN -->
 <section class="login-wrap" id="loginGate">
   <form class="login-card" id="loginForm" autocomplete="off">
+    <div class="login-chip">DRUCKER X PRO • VIP GATE</div>
     <div class="login-brand">
-      <img class="logo" src="./raj_app_icon.png" alt="Logo" onerror="this.style.display='none'">
+      <img class="login-logo" src="./raj_app_icon.png" alt="Logo" onerror="this.style.display='none'">
       <div>
-        <div class="login-title">ADMIN ACCESS LOGIN</div>
-        <div class="login-sub">ENTER ACCESS PASSWORD TO UNLOCK PANEL</div>
+        <div class="login-title">DRUCKER X PRO</div>
+        <div class="login-sub">ENTER ACCESS PASSWORD TO UNLOCK ADMIN</div>
       </div>
     </div>
 
-    <label class="field-label" for="accessPasswordInput">Password</label>
-    <input class="field" type="password" id="accessPasswordInput" placeholder="Enter password" required autofocus>
+    <label class="field-label" style="color:#f5d0fe" for="accessPasswordInput">Admin Password</label>
+    <input class="login-field" type="password" id="accessPasswordInput" placeholder="Enter password" required autofocus>
 
     <div class="login-actions">
-      <button type="submit" class="btn btn-cyan" id="unlockBtn">UNLOCK PANEL</button>
-      <button type="button" class="btn-ghost" id="togglePassBtn">SHOW</button>
+      <button type="submit" class="btn-pink-glow" id="unlockBtn">UNLOCK PANEL</button>
+      <button type="button" class="btn-pink-ghost" id="togglePassBtn">SHOW</button>
     </div>
 
     <div class="login-error" id="loginError">Galat password! Sahi password enter karein.</div>
@@ -229,7 +281,7 @@ button,input,select,label{font:inherit}
     <div class="brand">
       <img id="adminLogo" class="logo" src="./raj_app_icon.png" alt="Logo" onerror="this.style.display='none'">
       <div>
-        <div class="title">USER.PANEL 3D ADMIN</div>
+        <div class="title">DRUCKER X PRO</div>
         <div class="sub">REALTIME FIREBASE SYNC • ONE-DEVICE ID BINDING</div>
       </div>
     </div>
@@ -321,7 +373,7 @@ button,input,select,label{font:inherit}
 <script>
 "use strict";
 const PANEL_PASS = "DRUCKER";
-const AUTH_KEY = "USER_PANEL_AUTH_OK";
+const AUTH_KEY = "DRUCKER_X_PRO_AUTH_OK";
 const DB_URL = "https://rebarding-fd9ed-default-rtdb.firebaseio.com";
 let selectedDays = 0.5;
 let selectedLabel = "12H";
@@ -422,7 +474,7 @@ function unlockUI(showWelcome = false){
     panelStarted = true;
     startPanel();
   }
-  if (showWelcome) showToast("ACCESS GRANTED • WELCOME");
+  if (showWelcome) showToast("DRUCKER X PRO UNLOCKED");
 }
 
 function lockUI(){
